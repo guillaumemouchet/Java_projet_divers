@@ -1,0 +1,13 @@
+package course1;
+
+public class TestClass {
+
+	int x = 10;
+	
+	
+	@Override
+	public String toString()
+	{
+		return x + " is not null";
+	}
+}

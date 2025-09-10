@@ -1,0 +1,16 @@
+package ordinateur;
+
+public class Ordinateur {
+
+	public class Processeur	{
+		Processeur()
+		{
+			marque = "Asus";
+			vitesse = 10.2;
+		}
+		
+		
+		String marque;
+		Double vitesse; //En mb/s
+	}
+}

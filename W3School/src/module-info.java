@@ -1,0 +1,2 @@
+module openClassrooms_Courses {
+}

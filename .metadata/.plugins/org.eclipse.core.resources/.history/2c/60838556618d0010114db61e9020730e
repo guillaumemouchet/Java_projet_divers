@@ -1,0 +1,174 @@
+package calculator;
+
+import java.awt.*;
+import java.awt.event.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class MyCalculator extends WindowAdapter implements ActionListener {
+
+	public MyCalculator() {
+		f = new Frame("Calculator");
+		// Instantiating Components
+
+		l1 = new Label();
+		l1.setBackground(Color.LIGHT_GRAY);
+		l1.setBounds(50, 50, 260, 60);
+		createValueButtons();
+		createActionButtons();
+		f.addWindowListener(this);
+
+		// Add all to frame
+		f.add(l1);
+		for (Button b : valueButtonList) {
+			f.add(b);
+		}
+		for (Button b : actionButtonMap.values()) {
+			f.add(b);
+		}
+
+		f.setSize(360, 500);
+		f.setLayout(null);
+
+		f.setVisible(true);
+
+	}
+
+	/*
+	 * Public methods
+	 */
+
+	/**
+	 * Describe what the buttons must do
+	 */
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		// TODO Auto-generated method stub
+
+		// Check if action is from valueButton
+		for (Button b : valueButtonList) {
+			if (e.getSource() == b) {
+				simpleActionListener(b);
+			}
+		}
+
+		// Check if from action
+		// Add decimal point
+		if (e.getSource() == actionButtonMap.get("pts")) {
+			simpleActionListener(actionButtonMap.get("pts"));
+		}
+		// Add Negative value
+		if (e.getSource() == actionButtonMap.get("neg")) {
+			labelString = l1.getText();
+			localString = "-" + labelString;
+			l1.setText(localString);
+		}
+
+	}
+
+	public void windowClosing(WindowEvent e) {
+		f.dispose();
+	}
+
+	/*
+	 * private methods
+	 */
+
+	private void simpleActionListener(Button b) {
+		System.out.println("IN" + b.getLabel());
+		labelString = l1.getText();
+		localString = labelString + b.getLabel();
+		l1.setText(localString);
+	}
+
+	private void createValueButtons() {
+
+		int localPosX = 0;
+		int localPosY = 0;
+		for (int i = 1; i <= TOTAL_NUMBER; i++) {
+			if (i == 10) { // Le 0 est placé à un endroit relou C'est pas propre mais bon
+				Button b = new Button("0");
+				b.addActionListener(this);
+				b.setBounds(120, 410, buttonSize, buttonSize);
+				valueButtonList.add(b);
+				break;
+			}
+			Button b = new Button("" + i);
+
+			b.addActionListener(this);
+//			System.out.println("Button " + i + " value local X: " + localPosX + " Y : " + localPosY);
+//			System.out.println("Button " + i + " positions X ->" + (startingPositionX + 70 * localPosX));
+//			System.out.println("Button " + i + " positions Y ->" + (startingPositionY - 70 * localPosY));
+
+			b.setBounds(startingPositionX + 70 * localPosX, startingPositionY - 70 * localPosY, buttonSize, buttonSize);
+
+			localPosX++;
+			if (localPosX == 3) {
+				localPosX = 0;
+				localPosY++;
+			}
+
+			valueButtonList.add(b);
+		}
+
+	}
+
+	private void createActionButtons() {
+
+		Button bneg = new Button("+/-");
+		bneg.setBounds(50, 410, 50, 50);
+		Button bpts = new Button(".");
+		bpts.setBounds(190, 410, 50, 50);
+		Button bback = new Button("back");
+		bback.setBounds(120, 130, 50, 50);
+
+		Button badd = new Button("+");
+		badd.setBounds(260, 340, 50, 50);
+		Button bsub = new Button("-");
+		bsub.setBounds(260, 270, 50, 50);
+		Button bmult = new Button("*");
+		bmult.setBounds(260, 200, 50, 50);
+		Button bdiv = new Button("/");
+		bdiv.setBounds(260, 130, 50, 50);
+		Button bmod = new Button("%");
+		bmod.setBounds(190, 130, 50, 50);
+		Button bcalc = new Button("=");
+		bcalc.setBounds(260, 410, 50, 50);
+		Button bclr = new Button("CE");
+		bclr.setBounds(50, 130, 50, 50);
+		actionButtonMap.put("neg", bneg);
+		actionButtonMap.put("pts", bpts);
+		actionButtonMap.put("delete", bback);
+		actionButtonMap.put("add", badd);
+		actionButtonMap.put("sub", bsub);
+		actionButtonMap.put("mult", bmult);
+		actionButtonMap.put("div", bdiv);
+		actionButtonMap.put("mod", bmod);
+		actionButtonMap.put("res", bcalc);
+		actionButtonMap.put("clr", bclr);
+
+		for (Button b : actionButtonMap.values()) {
+			b.addActionListener(this);
+		}
+
+	}
+
+	/*
+	 * Variables
+	 */
+	Frame f;
+	Label l1;
+	String localString;
+	String labelString;
+	final int TOTAL_NUMBER = 10; // from 0 to 9
+	// Starting postitions
+	final int buttonSize = 50;
+	final int startingPositionX = 50;
+	final int startingPositionY = 340;
+	final int Offset = 70;
+	List<Button> valueButtonList = new ArrayList<Button>(10);
+	Map<String, Button> actionButtonMap = new HashMap<String, Button>(10);
+
+}

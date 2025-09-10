@@ -1,0 +1,52 @@
+package course1;
+
+public class UseCourse1 {
+
+	public static void main (String[] args)
+	{
+		System.out.println("Hello World");
+		System.out.println(3+3);
+		testMethod("Test", 1);
+		System.out.println(recursion(10));
+		System.out.println(fibo(1));
+		
+		TestClass testClass = new TestClass();
+		TestClass testClass1 = new TestClass(15);
+
+		System.out.println(testClass.x);
+		System.out.println(testClass1.x);
+
+	}
+	
+	
+	static void testMethod(String fname, int arg)
+	{
+		System.out.println("testMethod"+ fname);
+	}
+	
+	
+	//Rappel fibo
+	static int fibo(int n)
+	{
+		if(n == 0)
+			return 0;
+		if(n>2)
+		{
+			return fibo(n-1) + fibo(n-2);
+		}else {
+			return 1;
+		}
+		
+	}
+	//Rappel récursion
+	static int recursion(int k)
+	{
+		if(k>0)
+		{
+			return k + recursion(k-1);
+		}else
+		{
+			return 0;
+		}
+	}
+}
